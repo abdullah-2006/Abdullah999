@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>دردشة الأصدقاء Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        /* خلفية متحركة الألوان */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .animated-bg {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        /* تأثير الزجاج للمحتوى */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .chat-bg {
+            background-color: #f0f2f5;
+            background-image: url("https://www.transparenttextures.com/patterns/cubes.png");
+        }
+
+        /* انحناءات ناعمة للرسائل */
+        .msg-bubble {
+            border-radius: 18px;
+            transition: all 0.2s;
+        }
+        .msg-bubble:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body class="h-screen w-screen animated-bg flex items-center justify-center font-sans overflow-hidden">
+
+    <div id="login-screen" class="glass-effect w-[90%] max-w-md p-8 rounded-[30px] shadow-2xl text-center animate__animated animate__zoomIn z-50">
+        <div class="text-7xl mb-4 animate__animated animate__pulse animate__infinite">🧑‍🤝‍🧑</div>
+        <h2 class="text-2xl font-black text-gray-800 mb-2">جمعة الأصدقاء</h2>
+        <p class="text-gray-600 mb-8 text-sm">مكاننا الخاص للدردشة والضحك</p>
+        
+        <div id="recaptcha-container" class="flex justify-center mb-4"></div>
+
+        <div class="space-y-4">
+            <input type="tel" id="phone-number" placeholder="+964 7xx xxx xxxx" 
+                   class="w-full p-4 rounded-2xl bg-white border-none shadow-inner text-center text-lg focus:ring-4 focus:ring-blue-300 outline-none transition" dir="ltr">
+            
+            <button onclick="sendOTP()" id="send-otp-btn" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-4 rounded-2xl font-bold shadow-lg hover:shadow-xl active:scale-95 transition">
+                إرسال كود التحقق 🚀
+            </button>
+
+            <div id="otp-section" class="hidden animate__animated animate__fadeInUp space-y-4">
+                <input type="text" id="verification-code" placeholder="دخل الكود هنا" 
+                       class="w-full p-4 rounded-2xl bg-white border-none shadow-inner text-center text-lg outline-none" dir="ltr">
+                <button onclick="verifyOTP()" class="w-full bg-gray-900 text-white p-4 rounded-2xl font-bold shadow-lg hover:bg-black transition">
+                    تأكيد ودخول
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-chat" class="hidden flex flex-col h-[95vh] w-[95vw] max-w-4xl glass-effect rounded-[30px] shadow-2xl overflow-hidden border border-white/50">
+        
+        <header class="p-4 flex items-center justify-between bg-white/50 border-b border-gray-200">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-yellow-400 to-orange-500 flex items-center justify-center text-2xl shadow-md">🔥</div>
+                <div>
+                    <h1 class="font-bold text-gray-800">غرفة الوناسة</h1>
+                    <div class="flex items-center gap-1">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-ping"></span>
+                        <p class="text-[10px] text-green-600 font-bold" id="user-status">متصل الآن</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <button class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm hover:bg-gray-50">📞</button>
+                <button class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm hover:bg-gray-50">📹</button>
+            </div>
+        </header>
+
+        <main id="chat-window" class="flex-1 chat-bg overflow-y-auto p-6 space-y-6 pb-24">
+            </main>
+
+        <footer class="p-4 bg-white/70 border-t border-gray-200 backdrop-blur-md">
+            <div class="flex items-center gap-3 max-w-3xl mx-auto">
+                <button class="text-2xl hover:scale-110 transition">📎</button>
+                <input type="text" id="msg-input" placeholder="اكتب رسالتك هنا..." 
+                       class="flex-1 p-3 px-6 bg-white rounded-full outline-none shadow-sm focus:ring-2 focus:ring-blue-400 transition text-sm">
+                <button onclick="sendMessage()" class="bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-blue-700 hover:-rotate-12 transition">
+                    <span class="text-xl">➤</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
