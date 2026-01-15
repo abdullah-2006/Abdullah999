@@ -1,6 +1,6 @@
 // 1. إعدادات Firebase الخاصة بك (تأكد من الـ API Key)
 const firebaseConfig = {
-  apiKey: "AIzaSyB-YOUR_ACTUAL_API_KEY_HERE", 
+  apiKey: "AIzaSyBIXN4uOwNRlOGZXM-yQsqwN5crPVoEZJs", 
   authDomain: "abdullah999-f5d6a.firebaseapp.com", 
   databaseURL: "https://abdullah999-f5d6a-default-rtdb.firebaseio.com",
   projectId: "abdullah999-f5d6a",
