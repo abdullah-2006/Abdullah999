@@ -1,10 +1,9 @@
 // 1. إعدادات Firebase الخاصة بك (تأكد من الـ API Key)
 const firebaseConfig = {
-  apiKey: "AIzaSyBIXN4uOwNRlOGZXM-yQsqwN5crPVoEZJs",
+  apiKey: "AIzaSyBIXN4uOwNRlOGZXM-yQsqwN5crPVoEZJs", 
   authDomain: "friends-a5a73.firebaseapp.com",
-  databaseURL: "https://friends-a5a73-default-rtdb.firebaseio.com",
   projectId: "friends-a5a73",
-  storageBucket: "friends-a5a73.firebasestorage.app",
+  storageBucket: "friends-a5a73.appspot.com",
   messagingSenderId: "461195242344",
   appId: "1:461195242344:web:6961f4624cc8e692cd04dd"
 };
@@ -14,15 +13,14 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.database();
 
-// إعداد أداة التحقق (Recaptcha) بشكل خفي لحماية الموقع من السبام
+// إعداد أداة التحقق
 window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
     'size': 'invisible'
 });
 
 let confirmationResult;
-let currentPhoneNumber = "";
 
-// --- وظيفة إرسال الكود للموبايل ---
+// وظيفة إرسال الكود
 function sendOTP() {
     const phoneNumber = document.getElementById('phone-number').value;
     const appVerifier = window.recaptchaVerifier;
@@ -30,79 +28,45 @@ function sendOTP() {
     auth.signInWithPhoneNumber(phoneNumber, appVerifier)
         .then((result) => {
             confirmationResult = result;
-            // إظهار خانة إدخال الكود بعد نجاح الإرسال
             document.getElementById('otp-section').classList.remove('hidden');
-            document.getElementById('send-otp-btn').innerText = "تم إرسال الكود ✅";
-            alert("وصلك كود برسالة SMS، اكتبه في الخانة بالأسفل");
+            alert("تم إرسال الكود بنجاح!");
         }).catch((error) => {
-            alert("خطأ في الإرسال: " + error.message);
+            alert("خطأ: " + error.message);
         });
 }
 
-// --- وظيفة التأكد من الكود المكتوب ودخول الدردشة ---
+// وظيفة التأكد من الكود
 function verifyOTP() {
     const code = document.getElementById('verification-code').value;
     confirmationResult.confirm(code).then((result) => {
-        currentPhoneNumber = result.user.phoneNumber;
-        
-        // إخفاء شاشة تسجيل الدخول وإظهار واجهة الدردشة
-        document.getElementById('login-screen').classList.add('animate__fadeOut');
-        setTimeout(() => {
-            document.getElementById('login-screen').classList.add('hidden');
-            document.getElementById('main-chat').classList.remove('hidden');
-            document.getElementById('user-status').innerText = "متصل برقم: " + currentPhoneNumber;
-        }, 500);
-
-        loadMessages(); // البدء باستقبال الرسائل من السيرفر
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('main-chat').classList.remove('hidden');
+        loadMessages();
     }).catch((error) => {
-        alert("الكود خطأ أو انتهت صلاحيته، حاول مرة ثانية.");
+        alert("الكود خطأ!");
     });
 }
 
-// --- وظيفة إرسال الرسائل ---
+// وظيفة إرسال الرسالة للدردشة
 function sendMessage() {
     const msgInput = document.getElementById('msg-input');
-    const text = msgInput.value.trim();
-
-    if (text !== "" && currentPhoneNumber !== "") {
-        // دفع الرسالة لقاعدة البيانات مع الرقم والوقت
+    const text = msgInput.value;
+    if (text !== "") {
         db.ref('messages').push({
-            phone: currentPhoneNumber,
             message: text,
             timestamp: Date.now()
         });
-        msgInput.value = ""; // تفريغ حقل الكتابة بعد الإرسال
+        msgInput.value = "";
     }
 }
 
-// --- وظيفة عرض الرسائل فور وصولها ---
+// وظيفة تحميل الرسائل
 function loadMessages() {
     const chatWindow = document.getElementById('chat-window');
-    
-    // الاستماع لأي رسالة جديدة تضاف للسيرفر وعرضها فوراً
     db.ref('messages').on('child_added', (snapshot) => {
         const data = snapshot.val();
-        const isMe = data.phone === currentPhoneNumber;
-        
-        // تحديد اتجاه الرسالة (يمين إذا كنت أنا المرسل، يسار إذا كان صديقي)
-        const align = isMe ? 'justify-end' : 'justify-start';
-        const bgColor = isMe ? 'bg-blue-100' : 'bg-white';
-        const rounded = isMe ? 'rounded-tr-none' : 'rounded-tl-none';
-
-        const msgHTML = `
-            <div class="flex ${align} animate__animated animate__fadeInUp">
-                <div class="${bgColor} p-3 rounded-2xl ${rounded} shadow-sm max-w-[85%] text-sm">
-                    ${!isMe ? `<p class="text-blue-600 font-bold text-[10px] mb-1">${data.phone}</p>` : ''}
-                    <p class="text-gray-800">${data.message}</p>
-                    <p class="text-[8px] text-gray-400 text-left mt-1">
-                        ${new Date(data.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                    </p>
-                </div>
-            </div>
-        `;
-
-        chatWindow.innerHTML += msgHTML;
-        chatWindow.scrollTop = chatWindow.scrollHeight; // النزول تلقائياً لآخر رسالة
+        chatWindow.innerHTML += `<div class="p-2 bg-white m-2 rounded shadow-sm">${data.message}</div>`;
+        chatWindow.scrollTop = chatWindow.scrollHeight;
     });
 }
 
