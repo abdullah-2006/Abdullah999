@@ -1,12 +1,12 @@
 // 1. إعدادات Firebase الخاصة بك (تأكد من الـ API Key)
 const firebaseConfig = {
-  apiKey: "AIzaSyBIXN4uOwNRlOGZXM-yQsqwN5crPVoEZJs", 
-  authDomain: "abdullah999-f5d6a.firebaseapp.com", 
-  databaseURL: "https://abdullah999-f5d6a-default-rtdb.firebaseio.com",
-  projectId: "abdullah999-f5d6a",
-  storageBucket: "abdullah999-f5d6a.appspot.com",
+  apiKey: "AIzaSyBIXN4uOwNRlOGZXM-yQsqwN5crPVoEZJs",
+  authDomain: "friends-a5a73.firebaseapp.com",
+  databaseURL: "https://friends-a5a73-default-rtdb.firebaseio.com",
+  projectId: "friends-a5a73",
+  storageBucket: "friends-a5a73.firebasestorage.app",
   messagingSenderId: "461195242344",
-  appId: "1:461195242344:web:6961f4624cc8e692cd04dd" // الـ ID اللي أعطيتني إياه
+  appId: "1:461195242344:web:6961f4624cc8e692cd04dd"
 };
 
 // تشغيل Firebase
